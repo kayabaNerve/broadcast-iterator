@@ -1,0 +1,112 @@
+[package]
+name = "broadcast-iterator"
+version = "0.0.1"
+description = "`.clone()` an `I: !Clone + Iterator`!"
+license = "MIT"
+repository = "https://github.com/kayabaNerve/broadcast-iterator"
+authors = ["Luke Parker <lukeparker5132@gmail.com>"]
+keywords = ["core", "no-std", "iterator", "broadcast"]
+edition = "2018"
+rust-version = "1.54"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[profile.dev]
+panic = "abort"
+overflow-checks = true
+[profile.release]
+panic = "abort"
+overflow-checks = true
+# These do not respect the `panic` configuration value, so we don't provide them
+[profile.test]
+# panic = "abort" # https://github.com/rust-lang/issues/67650
+overflow-checks = true
+[profile.bench]
+overflow-checks = true
+
+[lints.rust]
+# https://doc.rust-lang.org/rustc/lints/listing/allowed-by-default.html
+ambiguous_negative_literals = "warn"
+closure_returning_async_block = "warn"
+deprecated_safe = "warn"
+deref_into_dyn_supertrait = "warn"
+explicit_outlives_requirements = "warn"
+impl_trait_redundant_captures = "warn"
+macro_use_extern_crate = "warn"
+meta_variable_misuse = "warn"
+missing_docs = "warn"
+non_ascii_idents = "warn"
+redundant_lifetimes = "warn"
+single_use_lifetimes = "warn"
+trivial_casts = "warn"
+unit_bindings = "warn"
+unsafe_attr_outside_unsafe = "warn"
+unused_extern_crates = "warn"
+unused_import_braces = "warn"
+unused_lifetimes = "warn"
+unused_macro_rules = "warn"
+
+[lints.clippy]
+# `x % 2` is simple and straightforward
+manual_is_multiple_of = "allow"
+# `.unwrap_or(x)` unwraps to `x`. This lint then errors if `x == Default::default()`
+# Wanting to unwrap to `x` does not mean the caller wants to unwrap to `Default::default()`.
+# While this asserts the current value of `Default::default()`, it doesn't guarantee that value
+# will remain the default moving forward, which risks the unwrapped value changing unexpectedly.
+unwrap_or_default = "allow"
+# `.map(f).unwrap_or(x)` is clearer than `.map_or(x, f)`.
+map_unwrap_or = "allow"
+# Explicit `continue`s can increase readability.
+needless_continue = "allow"
+
+# Enable the off-by-default lint categories, before disabling those we don't want
+pedantic = { level = "warn", priority = -1 }
+explicit_deref_methods = "allow"
+if_not_else = "allow"
+inline_always = "allow"
+items_after_statements = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+naive_bytecount = "allow" # We don't want a suggestion to add an external dependency
+similar_names = "allow"
+# This triggers on the exhaustive `match opt { Some => {}, None => {} }`, which is excessive
+single_match_else = "allow"
+too_many_lines = "allow"
+wildcard_imports = "allow"
+
+style = { level = "warn", priority = -1 }
+items_after_test_module = "allow"
+
+# Cherry-pick lints from the `restrictions` group
+alloc_instead_of_core = "warn"
+as_conversions = "warn" # Checked conversions are preferred.
+as_pointer_underscore = "warn"
+as_underscore = "warn"
+assertions_on_result_states = "warn"
+cfg_not_test = "warn"
+create_dir = "warn"
+dbg_macro = "warn"
+filetype_is_file = "warn"
+float_arithmetic = "warn"
+float_cmp_const = "warn"
+fn_to_numeric_cast_any = "warn"
+get_unwrap = "warn"
+if_then_some_else_none = "warn"
+iter_over_hash_type = "warn"
+lossy_float_literal = "warn"
+partial_pub_fields = "warn"
+precedence_bits = "warn"
+rc_mutex = "warn"
+same_name_method = "warn"
+std_instead_of_alloc = "warn"
+std_instead_of_core = "warn"
+str_to_string = "warn"
+string_slice = "warn"
+suspicious_xor_used_as_pow = "warn"
+todo = "warn"
+unnecessary_self_imports = "warn"
+unused_trait_names = "warn"
+wildcard_enum_match_arm = "warn"
